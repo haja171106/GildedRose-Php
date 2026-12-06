@@ -11,21 +11,6 @@ use PHPUnit\Framework\TestCase;
 class GildedRoseTest extends TestCase
 {
     /**
-     * @param Item[] $items
-     * @return Item[]
-     */
-    private function update(array $items, int $days = 1): array
-    {
-        $gildedRose = new GildedRose($items);
-
-        for ($day = 0; $day < $days; $day++) {
-            $gildedRose->updateQuality();
-        }
-
-        return $items;
-    }
-
-    /**
      * @dataProvider provideUpdateScenarios
      */
     public function testUpdateQualityMatchesCurrentBehaviour(
@@ -136,5 +121,20 @@ class GildedRoseTest extends TestCase
             ],
             array_map('strval', $items)
         );
+    }
+
+    /**
+     * @param Item[] $items
+     * @return Item[]
+     */
+    private function update(array $items, int $days = 1): array
+    {
+        $gildedRose = new GildedRose($items);
+
+        for ($day = 0; $day < $days; $day++) {
+            $gildedRose->updateQuality();
+        }
+
+        return $items;
     }
 }
