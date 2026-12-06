@@ -71,11 +71,14 @@ class GildedRoseTest extends TestCase
             'backstage passes at five days drop to zero after concert' => ['Backstage passes to a TAFKAL80ETC concert', 5, 49, 6, -1, 0],
             'backstage passes on sell date drop to zero' => ['Backstage passes to a TAFKAL80ETC concert', 0, 10, 1, -1, 0],
 
-            'conjured item currently degrades like a normal item' => ['Conjured Mana Cake', 3, 6, 1, 2, 5],
-            'conjured item reaches sell date like a normal item' => ['Conjured Mana Cake', 3, 6, 3, 0, 3],
-            'conjured item degrades twice after sell date like a normal item' => ['Conjured Mana Cake', 3, 6, 4, -1, 1],
-            'conjured item quality floor like a normal item' => ['Conjured Mana Cake', 3, 6, 5, -2, 0],
+            'conjured item degrades twice as fast as a normal item' => ['Conjured Mana Cake', 3, 6, 1, 2, 4],
+            'conjured item degrades twice per day over several days' => ['Conjured Mana Cake', 3, 6, 2, 1, 2],
+            'conjured item reaches zero before sell date' => ['Conjured Mana Cake', 3, 6, 3, 0, 0],
+            'conjured item degrades four times as fast after sell date' => ['Conjured Mana Cake', 0, 10, 1, -1, 6],
+            'conjured item keeps degrading four per day after sell date' => ['Conjured Mana Cake', 0, 10, 2, -2, 2],
+            'conjured item quality never goes below zero' => ['Conjured Mana Cake', 5, 1, 1, 4, 0],
             'conjured item at zero quality stays at zero' => ['Conjured Mana Cake', 3, 0, 1, 2, 0],
+            'any item whose name starts with conjured is conjured' => ['Conjured Elixir of the Mongoose', 5, 10, 1, 4, 8],
 
             'unknown item degrades like a normal item' => ['foo', 5, 10, 1, 4, 9],
             'unknown item on sell date degrades twice' => ['foo', 0, 10, 1, -1, 8],
@@ -117,7 +120,7 @@ class GildedRoseTest extends TestCase
                 'Backstage passes to a TAFKAL80ETC concert, 14, 21',
                 'Backstage passes to a TAFKAL80ETC concert, 9, 50',
                 'Backstage passes to a TAFKAL80ETC concert, 4, 50',
-                'Conjured Mana Cake, 2, 5',
+                'Conjured Mana Cake, 2, 4',
             ],
             array_map('strval', $items)
         );

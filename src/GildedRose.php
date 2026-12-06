@@ -81,7 +81,7 @@ final class NormalItemUpdater extends DegradingItemUpdater
 
 final class ConjuredItemUpdater extends DegradingItemUpdater
 {
-    private const QUALITY_DEGRADATION_RATE = 1;
+    private const QUALITY_DEGRADATION_RATE = 2;
 
     protected function qualityDegradationRate(): int
     {
