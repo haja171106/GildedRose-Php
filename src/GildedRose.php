@@ -145,35 +145,35 @@ final class ItemUpdaterFactory
 
     private const CONJURED_PREFIX = 'Conjured';
 
-    private ItemUpdater $agedBrieUpdater;
+    private ItemUpdater $defaultUpdater;
 
-    private ItemUpdater $backstagePassUpdater;
+    private ItemUpdater $conjuredUpdater;
 
-    private ItemUpdater $sulfurasUpdater;
-
-    private ItemUpdater $conjuredItemUpdater;
-
-    private ItemUpdater $normalItemUpdater;
+    /**
+     * @var array<string, ItemUpdater>
+     */
+    private array $updatersByName;
 
     public function __construct(
     ) {
-        $this->agedBrieUpdater = new AgedBrieUpdater();
-        $this->backstagePassUpdater = new BackstagePassUpdater();
-        $this->sulfurasUpdater = new SulfurasUpdater();
-        $this->conjuredItemUpdater = new ConjuredItemUpdater();
-        $this->normalItemUpdater = new NormalItemUpdater();
+        $this->defaultUpdater = new NormalItemUpdater();
+        $this->conjuredUpdater = new ConjuredItemUpdater();
+        $this->updatersByName = [
+            self::AGED_BRIE => new AgedBrieUpdater(),
+            self::BACKSTAGE_PASSES => new BackstagePassUpdater(),
+            self::SULFURAS => new SulfurasUpdater(),
+        ];
     }
 
     public function updaterFor(Item $item): ItemUpdater
     {
-        return match ($item->name) {
-            self::AGED_BRIE => $this->agedBrieUpdater,
-            self::BACKSTAGE_PASSES => $this->backstagePassUpdater,
-            self::SULFURAS => $this->sulfurasUpdater,
-            default => str_starts_with($item->name, self::CONJURED_PREFIX)
-                ? $this->conjuredItemUpdater
-                : $this->normalItemUpdater,
-        };
+        if (isset($this->updatersByName[$item->name])) {
+            return $this->updatersByName[$item->name];
+        }
+
+        return str_starts_with($item->name, self::CONJURED_PREFIX)
+            ? $this->conjuredUpdater
+            : $this->defaultUpdater;
     }
 }
 
